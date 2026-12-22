@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CashFlow — Assignment Study Case Report</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      color: #1c1c1e;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid #007AFF;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .header img { width: 56px; height: 56px; border-radius: 14px; }
+    .header h1 { margin: 0; font-size: 24px; color: #000; }
+    .header p { margin: 2px 0 0; color: #636366; font-size: 13px; }
+    h2 {
+      font-size: 16px;
+      color: #007AFF;
+      margin: 20px 0 8px;
+      border-left: 4px solid #007AFF;
+      padding-left: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+    th, td { border: 1px solid #d1d1d6; padding: 8px 10px; text-align: left; }
+    th { background: #f2f2f7; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: #e8f8ed;
+      color: #1e8e3e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .screenshots {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+    .shot-box {
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .shot-box img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e5ea; }
+    .shot-box.mobile { width: 34%; }
+    .shot-box.desktop { width: 66%; }
+    .shot-caption { font-size: 11px; color: #636366; margin-top: 6px; }
+    code { background: #f2f2f7; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="public/logo.svg" alt="CashFlow Logo" />
+    <div>
+      <h1>CashFlow — Personal Finance Management</h1>
+      <p>Assignment Study Case Report &bull; iOS-Themed Mobile &amp; Web Responsive Application</p>
+    </div>
+  </div>
+
+  <h2>1. Assignment Study Case Compliance</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Requirement</th>
+        <th>Implementation</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Collected in PDF format (<em>Dikumpulkan Dalam Bentuk pdf</em>)</td>
+        <td>Generated full report as <code>CashFlow_Assignment_Report.pdf</code></td>
+        <td><span class="badge">Fulfilled</span></td>
+      </tr>
+      <tr>
+        <td>Authentication System (Login &amp; Register)</td>
+        <td><code>scrypt</code> password hashing, HMAC-SHA256 <code>HttpOnly</code> cookie sessions, Show/Hide password toggle, and Re-enter Password validation</td>
+        <td><span class="badge">Fulfilled</span></td>
+      </tr>
+      <tr>
+        <td>CRUD for Main Data (Transactions)</td>
+        <td>Create, Read, Update, and Delete personal income &amp; expense transactions with search and category filtering</td>
+        <td><span class="badge">Fulfilled</span></td>
+      </tr>
+      <tr>
+        <td>Mobile &amp; Web Responsive (iOS Theme)</td>
+        <td>iOS Human Interface Guidelines styling: SF Pro typography, frosted glass navbar, inset-grouped cards, mobile bottom tab bar, and slide-up modal sheets</td>
+        <td><span class="badge">Fulfilled</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. System Architecture &amp; Features</h2>
+  <ul>
+    <li><strong>Backend (<code>server.js</code>):</strong> Zero-dependency Node.js HTTP server serving static assets and RESTful JSON endpoints (<code>/api/auth/*</code> and <code>/api/transactions/*</code>) with persistent JSON storage in <code>data/db.json</code>.</li>
+    <li><strong>Authentication:</strong> Users can register a new account (with Name, Email, Password, Re-enter Password, and Show/Hide toggles) or sign in using the demo account (<code>demo@cashflow.app</code> / <code>demo1234</code>).</li>
+    <li><strong>Transaction Management (CRUD):</strong>
+      <ul>
+        <li><strong>Create:</strong> Add new Income or Expense transactions via the iOS slide-up modal sheet.</li>
+        <li><strong>Read:</strong> View real-time Net Balance, Total Income, Total Expenses, and searchable/filterable Transaction History.</li>
+        <li><strong>Update:</strong> Edit any transaction's type, title, amount, category, date, or note.</li>
+        <li><strong>Delete:</strong> Remove transactions with an iOS-style confirmation alert dialog.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>3. Application Screenshots</h2>
+  <div class="screenshots">
+    <div class="shot-box mobile">
+      <img src="screenshots/login-mobile.png" alt="Mobile Login View" />
+      <div class="shot-caption">Mobile Web View (390&times;844) &mdash; iOS Sign In</div>
+    </div>
+    <div class="shot-box desktop">
+      <img src="screenshots/login-desktop.png" alt="Desktop Web View" />
+      <div class="shot-caption">Desktop Web View (1280&times;800) &mdash; Responsive Layout</div>
+    </div>
+  </div>
+</body>
+</html>

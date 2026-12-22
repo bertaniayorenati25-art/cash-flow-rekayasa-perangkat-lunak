@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CashFlow — Personal Finance</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/logo.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-view" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/logo.svg" alt="CashFlow Logo" class="app-logo-lg" />
+        <h1>CashFlow</h1>
+        <p class="subtitle">Personal Finance Management</p>
+      </div>
+
+      <div class="segmented-control" id="auth-tabs">
+        <button type="button" class="seg-btn active" data-tab="login">Sign In</button>
+        <button type="button" class="seg-btn" data-tab="register">Register</button>
+      </div>
+
+      <div id="auth-error" class="ios-alert-banner hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="ios-form">
+        <div class="ios-inset-group">
+          <div class="ios-field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="email" />
+          </div>
+          <div class="ios-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password" />
+            <button type="button" class="pw-toggle" data-target="login-password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="ios-btn-primary">Sign In</button>
+        <button type="button" id="demo-login-btn" class="ios-btn-secondary">Use Demo Account</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="ios-form hidden">
+        <div class="ios-inset-group">
+          <div class="ios-field">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Alex Morgan" required autocomplete="name" />
+          </div>
+          <div class="ios-field">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" placeholder="name@example.com" required autocomplete="email" />
+          </div>
+          <div class="ios-field">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="pw-toggle" data-target="reg-password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div class="ios-field">
+            <label for="reg-confirm-password">Re-enter</label>
+            <input type="password" id="reg-confirm-password" placeholder="Re-enter password" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="pw-toggle" data-target="reg-confirm-password" aria-label="Show password">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="ios-btn-primary">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Screen -->
+  <div id="app-view" class="app-wrapper hidden">
+    <header class="ios-navbar">
+      <div class="navbar-inner">
+        <div class="navbar-brand">
+          <img src="/logo.svg" alt="CashFlow" class="app-logo-sm" />
+          <div>
+            <span class="navbar-title">CashFlow</span>
+            <span id="user-greeting" class="navbar-subtitle">Welcome</span>
+          </div>
+        </div>
+        <div class="navbar-actions">
+          <button type="button" id="desktop-add-btn" class="ios-pill-btn">+ New</button>
+          <button type="button" id="logout-btn" class="ios-text-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Balance Card -->
+      <section class="balance-card">
+        <div class="balance-label">Net Balance</div>
+        <div id="net-balance" class="balance-amount">$0.00</div>
+        <div class="balance-metrics">
+          <div class="metric-box">
+            <span class="metric-dot income-dot"></span>
+            <div>
+              <div class="metric-title">Income</div>
+              <div id="total-income" class="metric-value income-text">+$0.00</div>
+            </div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-box">
+            <span class="metric-dot expense-dot"></span>
+            <div>
+              <div class="metric-title">Expenses</div>
+              <div id="total-expense" class="metric-value expense-text">-$0.00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="controls-section">
+        <div class="segmented-control" id="filter-tabs">
+          <button type="button" class="seg-btn active" data-filter="all">All</button>
+          <button type="button" class="seg-btn" data-filter="income">Income</button>
+          <button type="button" class="seg-btn" data-filter="expense">Expenses</button>
+        </div>
+        <div class="ios-search-bar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" placeholder="Search transactions or categories..." />
+        </div>
+      </section>
+
+      <!-- Transaction List -->
+      <section class="transactions-section">
+        <div class="section-header">
+          <h2>Transaction History</h2>
+          <span id="tx-count" class="tx-count">0 items</span>
+        </div>
+        <div id="tx-list" class="ios-inset-group tx-list"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>No transactions found.</p>
+          <button type="button" id="empty-add-btn" class="ios-text-btn">+ Add your first transaction</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile iOS Tab Bar -->
+    <nav class="ios-tabbar">
+      <button type="button" class="tab-item active" id="tab-home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="tab-item tab-add" id="mobile-add-btn">
+        <div class="tab-add-circle">+</div>
+        <span>Add</span>
+      </button>
+      <button type="button" class="tab-item" id="mobile-logout-btn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Transaction Modal Sheet -->
+  <div id="tx-modal" class="ios-modal-backdrop hidden">
+    <div class="ios-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <button type="button" id="close-modal-btn" class="ios-text-btn">Cancel</button>
+        <h3 id="modal-title">New Transaction</h3>
+        <button type="submit" form="tx-form" class="ios-text-btn bold">Save</button>
+      </div>
+      <form id="tx-form" class="ios-form sheet-body">
+        <input type="hidden" id="tx-id" />
+        <div class="segmented-control" id="tx-type-control">
+          <button type="button" class="seg-btn active" data-type="expense">Expense</button>
+          <button type="button" class="seg-btn" data-type="income">Income</button>
+        </div>
+        <div class="ios-inset-group">
+          <div class="ios-field">
+            <label for="tx-title">Title</label>
+            <input type="text" id="tx-title" placeholder="e.g. Coffee, Salary" required />
+          </div>
+          <div class="ios-field">
+            <label for="tx-amount">Amount ($)</label>
+            <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="ios-field">
+            <label for="tx-category">Category</label>
+            <select id="tx-category" required>
+              <option value="Food & Dining">Food &amp; Dining</option>
+              <option value="Housing">Housing</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Investments">Investments</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="ios-field">
+            <label for="tx-date">Date</label>
+            <input type="date" id="tx-date" required />
+          </div>
+          <div class="ios-field">
+            <label for="tx-note">Note</label>
+            <input type="text" id="tx-note" placeholder="Optional note" />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- iOS Delete Confirmation Alert -->
+  <div id="delete-modal" class="ios-modal-backdrop hidden">
+    <div class="ios-alert-dialog">
+      <h3>Delete Transaction?</h3>
+      <p id="delete-msg">This action cannot be undone.</p>
+      <div class="alert-actions">
+        <button type="button" id="cancel-delete-btn" class="alert-btn">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="alert-btn destructive">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
